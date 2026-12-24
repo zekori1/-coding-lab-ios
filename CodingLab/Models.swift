@@ -5,6 +5,8 @@ struct CodingTask: Codable, Identifiable, Hashable {
     let title: String
     let category: String
     let prompt: String
+    let details: String
+    let examples: String
     let starterCode: String
 }
 

@@ -4,13 +4,54 @@ import Foundation
 @MainActor
 final class TaskStore: ObservableObject {
     @Published var tasks: [CodingTask] = [
-        CodingTask(id: "hide_card", title: "Спрячь номер карты", category: "Строки", prompt: "Замени все символы номера карты, кроме последних четырёх, на *.", starterCode: "def hide_card(card):\n    # напиши решение\n    pass"),
-        CodingTask(id: "same_parity", title: "Оставь ту же чётность", category: "Списки", prompt: "Верни числа той же чётности, что и первое число списка.", starterCode: "def same_parity(numbers):\n    # напиши решение\n    pass"),
-        CodingTask(id: "is_valid", title: "Проверь строку", category: "Валидация", prompt: "Верни True, если строка состоит ровно из 4 или 6 цифр.", starterCode: "def is_valid(string):\n    # напиши решение\n    pass"),
-        CodingTask(id: "convert", title: "Преобразуй регистр", category: "Строки", prompt: "Если строка содержит заглавные буквы, переведи её в нижний регистр; иначе оставь как есть.", starterCode: "def convert(string):\n    # напиши решение\n    pass"),
-        CodingTask(id: "filter_anagrams", title: "Найди анаграммы", category: "Строки", prompt: "Верни слова из списка, которые являются анаграммами исходного слова.", starterCode: "def filter_anagrams(word, anagrams):\n    # напиши решение\n    pass"),
-        CodingTask(id: "index_of_nearest", title: "Найди ближайший индекс", category: "Списки", prompt: "Верни индекс ближайшего к target числа. При равенстве выбери левый индекс.", starterCode: "def index_of_nearest(numbers, target):\n    # напиши решение\n    pass"),
-        CodingTask(id: "get_biggest", title: "Собери максимальное число", category: "Алгоритмы", prompt: "Расположи числа так, чтобы их склейка была максимальной.", starterCode: "def get_biggest(numbers):\n    # напиши решение\n    pass")
+        CodingTask(
+            id: "hide_card", title: "Спрячь номер карты", category: "Строки",
+            prompt: "Реализуй hide_card(card_number): замени первые 12 цифр номера банковской карты на *.",
+            details: "Функция получает строку с корректным номером карты из 16 цифр. Между цифрами могут быть пробелы. Сначала убери все пробелы, затем замени первые 12 цифр на 12 символов * и верни строку из 16 символов. Последние четыре цифры должны сохраниться.",
+            examples: "1234567890123456 → ************3456\n3456 9012 5678 1234 → ************1234\nВажно: функцию вызывать не нужно — проверяющая система вызовет её сама.",
+            starterCode: "def hide_card(card_number):\n    # напиши решение\n    pass"
+        ),
+        CodingTask(
+            id: "same_parity", title: "Оставь ту же чётность", category: "Списки",
+            prompt: "Реализуй same_parity(numbers): верни элементы той же чётности, что и первый элемент списка.",
+            details: "Если список пустой, верни пустой список. Если первый элемент чётный — оставь все чётные числа. Если первый нечётный — оставь все нечётные числа. Порядок элементов менять нельзя.",
+            examples: "[6, 0, 67, -7, 10, -20] → [6, 0, 10, -20]\n[-7, 0, 67, -9] → [-7, 67, -9]\n[] → []",
+            starterCode: "def same_parity(numbers):\n    # напиши решение\n    pass"
+        ),
+        CodingTask(
+            id: "is_valid", title: "Проверь строку", category: "Валидация",
+            prompt: "Реализуй is_valid(string): верни True, если строка состоит ровно из 4 или 6 цифр.",
+            details: "Строка считается корректной только тогда, когда одновременно выполнены два условия: её длина равна 4 или 6 и каждый символ является цифрой. Во всех остальных случаях верни False.",
+            examples: "'4367' → True\n'900876' → True\n'89abc1' → False\n'467' → False",
+            starterCode: "def is_valid(string):\n    # напиши решение\n    pass"
+        ),
+        CodingTask(
+            id: "convert", title: "Преобразуй регистр", category: "Строки",
+            prompt: "Реализуй convert(string): если в строке есть заглавные буквы, переведи всю строку в нижний регистр.",
+            details: "Если строка уже состоит только из строчных букв и других символов, верни её без изменений. Если встречается хотя бы одна заглавная буква, верни строку полностью в нижнем регистре.",
+            examples: "'BEEgeek' → 'beegeek'\n'abcdef' → 'abcdef'\n'ABCdef123' → 'abcdef123'",
+            starterCode: "def convert(string):\n    # напиши решение\n    pass"
+        ),
+        CodingTask(
+            id: "filter_anagrams", title: "Найди анаграммы", category: "Строки",
+            prompt: "Реализуй filter_anagrams(word, anagrams): верни только слова, составленные из тех же букв.",
+            details: "Анаграмма содержит те же символы и в том же количестве, но может иметь другой порядок. Верни новый список подходящих слов в исходном порядке. Регистр и состав букв учитываются как есть.",
+            examples: "filter_anagrams('abba', ['aabb', 'abcd', 'bbaa', 'dada']) → ['aabb', 'bbaa']\nЕсли совпадений нет, верни [].",
+            starterCode: "def filter_anagrams(word, anagrams):\n    # напиши решение\n    pass"
+        ),
+        CodingTask(
+            id: "index_of_nearest", title: "Найди ближайший индекс", category: "Списки",
+            prompt: "Реализуй index_of_nearest(numbers, target): верни индекс ближайшего к target числа.",
+            details: "Сравни расстояния между каждым элементом и target. Верни индекс элемента с минимальным расстоянием. Если два элемента одинаково близки, выбери левый, то есть меньший индекс. Для пустого списка верни -1.",
+            examples: "[7, 13, 3, 5, 18], target=0 → 2\n[7, 5, 4, 4, 3], target=4 → 2\n[], target=17 → -1",
+            starterCode: "def index_of_nearest(numbers, target):\n    # напиши решение\n    pass"
+        ),
+        CodingTask(
+            id: "get_biggest", title: "Собери максимальное число", category: "Алгоритмы",
+            prompt: "Реализуй get_biggest(numbers): расположи числа так, чтобы их склейка образовала максимальное число.",
+            details: "Числа нужно воспринимать как строки и переставить в таком порядке, чтобы результат конкатенации был максимально возможным. Верни результат как целое число. Для пустого списка верни 0.",
+            examples: "[1, 2, 3] → 321\n[61, 228, 9, 3, 11] → 963322811\n[62, 626] → 62662\n[] → 0",
+            starterCode: "def get_biggest(numbers):\n    # напиши решение\n    pass"
+        )
     ]
 }
-

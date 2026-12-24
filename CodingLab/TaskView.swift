@@ -21,13 +21,29 @@ struct TaskView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(task.category.uppercased()).font(.caption).foregroundStyle(.green)
                     Text(task.title).font(.largeTitle.bold())
-                    Text(task.prompt).font(.body)
-                    TextEditor(text: $code).font(.system(.body, design: .monospaced)).frame(minHeight: 240).padding(8).background(Color.black.opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 12))
-                    Button { run() } label: { Label(isRunning ? "Проверяем..." : "Запустить", systemImage: "play.fill").frame(maxWidth: .infinity) }.buttonStyle(.borderedProminent).disabled(isRunning)
+                    SectionCard(title: "Задание", text: task.prompt)
+                    SectionCard(title: "Что нужно сделать", text: task.details)
+                    SectionCard(title: "Примеры", text: task.examples, monospaced: true)
+                    Text("Твой код").font(.headline)
+                    TextEditor(text: $code)
+                        .font(.system(.body, design: .monospaced))
+                        .frame(minHeight: 240)
+                        .padding(8)
+                        .background(Color.black.opacity(0.08))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    Button { run() } label: {
+                        Label(isRunning ? "Проверяем..." : "Запустить", systemImage: "play.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(isRunning)
                     if let result { ResultView(result: result) }
                     if let errorMessage { Text(errorMessage).foregroundStyle(.red).padding().background(.red.opacity(0.1)).clipShape(RoundedRectangle(cornerRadius: 10)) }
                 }.padding()
-            }.navigationTitle("Задание").navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .cancellationAction) { Button("Закрыть") { dismiss() } } }
+            }
+            .navigationTitle("Задание")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Закрыть") { dismiss() } } }
         }
     }
 
@@ -38,6 +54,25 @@ struct TaskView: View {
             catch { errorMessage = "Runner недоступен: \(error.localizedDescription)" }
             isRunning = false
         }
+    }
+}
+
+struct SectionCard: View {
+    let title: String
+    let text: String
+    var monospaced = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.headline)
+            Text(text)
+                .font(monospaced ? .system(.subheadline, design: .monospaced) : .body)
+                .textSelection(.enabled)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color.secondary.opacity(0.1))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }
 
