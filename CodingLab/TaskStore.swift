@@ -1,4 +1,5 @@
-﻿import Foundation
+﻿import Combine
+import Foundation
 
 @MainActor
 final class TaskStore: ObservableObject {
@@ -12,3 +13,4 @@ final class TaskStore: ObservableObject {
         CodingTask(id: "get_biggest", title: "Собери максимальное число", category: "Алгоритмы", prompt: "Расположи числа так, чтобы их склейка была максимальной.", starterCode: "def get_biggest(numbers):\n    # напиши решение\n    pass")
     ]
 }
+
